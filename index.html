@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ALEX NOVA — Graphic Designer</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,600;1,9..40,300&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --black: #0a0a0a;
+      --white: #f0ede6;
+      --cream: #e8e2d4;
+      --red: #e63322;
+      --grey: #2a2a2a;
+      --mid: #666;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--black);
+      color: var(--white);
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 300;
+      overflow-x: hidden;
+      cursor: none;
+    }
+
+    /* CUSTOM CURSOR */
+    .cursor {
+      width: 12px; height: 12px;
+      background: var(--red);
+      border-radius: 50%;
+      position: fixed;
+      pointer-events: none;
+      z-index: 9999;
+      transition: transform 0.15s ease, width 0.2s, height 0.2s;
+      transform: translate(-50%, -50%);
+    }
+    .cursor-ring {
+      width: 36px; height: 36px;
+      border: 1px solid rgba(230,51,34,0.5);
+      border-radius: 50%;
+      position: fixed;
+      pointer-events: none;
+      z-index: 9998;
+      transition: all 0.08s ease;
+      transform: translate(-50%, -50%);
+    }
+    .cursor.hover { width: 20px; height: 20px; }
+    .cursor-ring.hover { width: 60px; height: 60px; border-color: var(--red); }
+
+    /* NAV */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 28px 48px;
+      mix-blend-mode: difference;
+    }
+    .nav-logo {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.5rem;
+      letter-spacing: 0.15em;
+      color: var(--white);
+      text-decoration: none;
+    }
+    .nav-links { display: flex; gap: 36px; }
+    .nav-links a {
+      color: var(--white);
+      text-decoration: none;
+      font-size: 0.75rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      opacity: 0.7;
+      transition: opacity 0.2s;
+    }
+    .nav-links a:hover { opacity: 1; }
+
+    /* HERO — FULL VIDEO REEL */
+    .hero {
+      position: relative;
+      height: 100vh;
+      overflow: hidden;
+      display: flex; align-items: flex-end;
+    }
+
+    .hero-video-wrap {
+      position: absolute; inset: 0;
+    }
+    .hero-video-wrap video {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      opacity: 0.55;
+    }
+    /* Overlay gradient */
+    .hero-video-wrap::after {
+      content: '';
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, var(--black) 0%, transparent 60%);
+    }
+
+    /* LIVE badge */
+    .live-badge {
+      position: absolute; top: 36px; right: 48px;
+      display: flex; align-items: center; gap: 8px;
+      font-size: 0.65rem; letter-spacing: 0.18em; text-transform: uppercase;
+      color: var(--white); z-index: 2;
+    }
+    .live-dot {
+      width: 8px; height: 8px;
+      background: var(--red); border-radius: 50%;
+      animation: pulse 1.4s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(0.7); }
+    }
+
+    .hero-content {
+      position: relative; z-index: 2;
+      padding: 0 48px 64px;
+    }
+    .hero-tag {
+      font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase;
+      color: var(--red); margin-bottom: 14px;
+    }
+    .hero-name {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(5rem, 14vw, 13rem);
+      line-height: 0.88;
+      letter-spacing: 0.02em;
+      color: var(--white);
+    }
+    .hero-name span { color: var(--red); }
+    .hero-sub {
+      margin-top: 24px;
+      font-size: 0.9rem; opacity: 0.5;
+      letter-spacing: 0.06em;
+      max-width: 340px;
+    }
+    .hero-cta {
+      margin-top: 36px;
+      display: inline-flex; align-items: center; gap: 14px;
+      color: var(--white);
+      text-decoration: none;
+      font-size: 0.75rem; letter-spacing: 0.14em; text-transform: uppercase;
+      border-bottom: 1px solid rgba(255,255,255,0.25);
+      padding-bottom: 6px;
+      transition: border-color 0.2s, color 0.2s;
+    }
+    .hero-cta:hover { color: var(--red); border-color: var(--red); }
+    .hero-cta svg { transition: transform 0.2s; }
+    .hero-cta:hover svg { transform: translateX(5px); }
+
+    /* TICKER */
+    .ticker {
+      background: var(--red);
+      overflow: hidden;
+      white-space: nowrap;
+      padding: 12px 0;
+    }
+    .ticker-inner {
+      display: inline-flex; gap: 0;
+      animation: ticker 18s linear infinite;
+    }
+    .ticker-inner span {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1rem; letter-spacing: 0.12em;
+      padding: 0 40px;
+      color: var(--white);
+    }
+    .ticker-inner span::after {
+      content: '✦';
+      margin-left: 40px;
+    }
+    @keyframes ticker {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+
+    /* AD REEL SECTION */
+    .section-label {
+      font-size: 0.65rem; letter-spacing: 0.22em;
+      text-transform: uppercase; color: var(--mid);
+      margin-bottom: 28px;
+    }
+
+    .ad-reel {
+      padding: 80px 48px;
+    }
+    .ad-reel-header {
+      display: flex; justify-content: space-between; align-items: flex-end;
+      margin-bottom: 40px;
+    }
+    .ad-reel-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(2.5rem, 5vw, 4.5rem);
+      letter-spacing: 0.04em;
+      line-height: 1;
+    }
+
+    .video-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      grid-template-rows: auto auto;
+      gap: 12px;
+    }
+
+    .video-card {
+      position: relative;
+      overflow: hidden;
+      background: var(--grey);
+      cursor: none;
+    }
+    .video-card.large { grid-row: span 2; }
+    .video-card video {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.6s ease;
+    }
+    .video-card:hover video { transform: scale(1.04); }
+    .video-card .vid-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(0,0,0,0.7) 0%, transparent 50%);
+      opacity: 0;
+      transition: opacity 0.3s;
+      display: flex; align-items: flex-end;
+      padding: 20px;
+    }
+    .video-card:hover .vid-overlay { opacity: 1; }
+    .vid-info h4 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.2rem; letter-spacing: 0.1em;
+    }
+    .vid-info p { font-size: 0.7rem; opacity: 0.6; margin-top: 2px; }
+    .vid-tag {
+      position: absolute; top: 14px; left: 14px;
+      background: var(--red);
+      font-size: 0.6rem; letter-spacing: 0.15em; text-transform: uppercase;
+      padding: 4px 10px;
+      font-weight: 600;
+    }
+    .vid-tag.brand { background: var(--black); border: 1px solid rgba(255,255,255,0.2); }
+
+    /* PORTFOLIO GRID */
+    .portfolio {
+      padding: 80px 48px;
+      border-top: 1px solid var(--grey);
+    }
+    .portfolio-header {
+      display: flex; justify-content: space-between;
+      align-items: flex-end; margin-bottom: 48px;
+    }
+    .portfolio-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(2.5rem, 5vw, 4.5rem);
+      letter-spacing: 0.04em;
+    }
+    .filter-row {
+      display: flex; gap: 20px; align-items: center;
+    }
+    .filter-btn {
+      font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase;
+      background: none; border: none; color: var(--mid);
+      cursor: none; transition: color 0.2s;
+      padding: 6px 0;
+      border-bottom: 1px solid transparent;
+    }
+    .filter-btn.active, .filter-btn:hover {
+      color: var(--white);
+      border-bottom-color: var(--red);
+    }
+
+    .img-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 12px;
+    }
+    .img-card {
+      position: relative; overflow: hidden;
+      background: var(--grey);
+      cursor: none;
+    }
+    .img-card img {
+      width: 100%; height: 100%;
+      object-fit: cover; display: block;
+      transition: transform 0.5s ease;
+      min-height: 220px;
+    }
+    .img-card:hover img { transform: scale(1.06); }
+    .img-card.c4 { grid-column: span 4; }
+    .img-card.c6 { grid-column: span 6; }
+    .img-card.c3 { grid-column: span 3; }
+    .img-card.c5 { grid-column: span 5; }
+    .img-card.c7 { grid-column: span 7; }
+    .img-card .img-overlay {
+      position: absolute; inset: 0;
+      background: rgba(0,0,0,0.7);
+      opacity: 0;
+      transition: opacity 0.3s;
+      display: flex; flex-direction: column;
+      justify-content: flex-end;
+      padding: 22px;
+    }
+    .img-card:hover .img-overlay { opacity: 1; }
+    .img-overlay h4 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.3rem; letter-spacing: 0.1em;
+    }
+    .img-overlay p { font-size: 0.7rem; opacity: 0.55; margin-top: 4px; }
+    .img-overlay .cat {
+      font-size: 0.6rem; letter-spacing: 0.15em;
+      text-transform: uppercase; color: var(--red);
+      margin-bottom: 8px;
+    }
+
+    /* ABOUT STRIP */
+    .about-strip {
+      padding: 80px 48px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      border-top: 1px solid var(--grey);
+      align-items: center;
+    }
+    .about-left .big-text {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(2rem, 4vw, 3.5rem);
+      line-height: 1.05;
+      letter-spacing: 0.03em;
+    }
+    .about-left .big-text em {
+      font-style: italic;
+      color: var(--red);
+    }
+    .about-right p {
+      font-size: 0.9rem;
+      line-height: 1.8;
+      opacity: 0.65;
+      margin-bottom: 24px;
+    }
+    .stats-row {
+      display: flex; gap: 40px; margin-top: 36px;
+    }
+    .stat-num {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2.8rem; color: var(--red); line-height: 1;
+    }
+    .stat-label { font-size: 0.65rem; letter-spacing: 0.12em; text-transform: uppercase; opacity: 0.5; margin-top: 4px; }
+
+    /* CONTACT */
+    .contact {
+      padding: 100px 48px;
+      text-align: center;
+      border-top: 1px solid var(--grey);
+    }
+    .contact-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(3rem, 8vw, 8rem);
+      letter-spacing: 0.04em;
+      line-height: 0.9;
+      margin-bottom: 36px;
+    }
+    .contact-title span { color: var(--red); }
+    .contact p { opacity: 0.5; font-size: 0.85rem; margin-bottom: 40px; }
+    .contact-email {
+      display: inline-block;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(1.2rem, 3vw, 2.2rem);
+      letter-spacing: 0.08em;
+      color: var(--white);
+      text-decoration: none;
+      border-bottom: 2px solid var(--red);
+      padding-bottom: 4px;
+      transition: color 0.2s;
+    }
+    .contact-email:hover { color: var(--red); }
+
+    /* FOOTER */
+    footer {
+      padding: 28px 48px;
+      border-top: 1px solid var(--grey);
+      display: flex; justify-content: space-between;
+      font-size: 0.65rem; letter-spacing: 0.1em; text-transform: uppercase;
+      opacity: 0.35;
+    }
+
+    /* FADE IN */
+    .fade-in {
+      opacity: 0; transform: translateY(30px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+    .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+    /* SCROLLBAR */
+    ::-webkit-scrollbar { width: 4px; }
+    ::-webkit-scrollbar-track { background: var(--black); }
+    ::-webkit-scrollbar-thumb { background: var(--red); }
+
+    @media (max-width: 768px) {
+      nav { padding: 20px 24px; }
+      .hero-content, .ad-reel, .portfolio, .about-strip, .contact { padding-left: 24px; padding-right: 24px; }
+      .video-grid { grid-template-columns: 1fr; }
+      .video-card.large { grid-row: span 1; }
+      .img-grid { grid-template-columns: 1fr 1fr; }
+      .img-card.c4, .img-card.c6, .img-card.c3, .img-card.c5, .img-card.c7 { grid-column: span 2; }
+      .about-strip { grid-template-columns: 1fr; gap: 40px; }
+      .filter-row { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- CURSOR -->
+  <div class="cursor" id="cursor"></div>
+  <div class="cursor-ring" id="cursorRing"></div>
+
+  <!-- NAV -->
+  <nav>
+    <a href="#" class="nav-logo">Graphics</a>
+    <div class="nav-links">
+      <a href="#work">Work</a>
+      <a href="#ads">Ads</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-video-wrap">
+      <!-- 🎬 REPLACE src WITH YOUR HERO SHOWREEL VIDEO -->
+      <video autoplay muted loop playsinline
+        src="https://res.cloudinary.com/de60a7nqw/video/upload/v1773317883/Untitled_adikik.mp4">
+      </video>
+    </div>
+
+    <div class="live-badge">
+      <span class="live-dot"></span> Showreel Playing
+    </div>
+
+    <div class="hero-content fade-in visible">
+      <p class="hero-tag">Remote Graphic Designer · Available Worldwide</p>
+      <h1 class="hero-name">Mishal<br><span>Zubair</span></h1>
+      <p class="hero-sub">Brand identities, motion ads & campaigns that stop the scroll.</p>
+      <a href="#work" class="hero-cta">
+        View Full Portfolio
+        <svg width="16" height="12" viewBox="0 0 16 12" fill="none">
+          <path d="M1 6H15M10 1L15 6L10 11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+      </a>
+    </div>
+  </section>
+
+  <!-- TICKER -->
+  <div class="ticker">
+    <div class="ticker-inner">
+      <span>Brand Identity</span><span>Motion Design</span><span>Ad Campaigns</span>
+      <span>Social Media</span><span>Packaging</span><span>UI/UX Design</span>
+      <span>Brand Identity</span><span>Motion Design</span><span>Ad Campaigns</span>
+      <span>Social Media</span><span>Packaging</span><span>UI/UX Design</span>
+    </div>
+  </div>
+
+  <!-- AD REEL -->
+  <section class="ad-reel fade-in" id="ads">
+    <div class="ad-reel-header">
+      <div>
+        <p class="section-label">§ 001 — Motion & Ads</p>
+        <h2 class="ad-reel-title">Running<br>Campaigns</h2>
+      </div>
+      <p style="opacity:0.4; font-size:0.8rem; max-width:200px; text-align:right; line-height:1.6;">
+        Live ads & motion pieces currently in circulation.
+      </p>
+    </div>
+
+    <div class="video-grid">
+      <!-- BIG VIDEO — Replace src with your main ad -->
+      <div class="video-card large">
+        <span class="vid-tag">▶ Live Ad</span>
+        <video autoplay muted loop playsinline style="height:100%; min-height:480px;"
+          src="https://res.cloudinary.com/de60a7nqw/video/upload/v1773428281/WhatsApp_Video_2026-03-13_at_11.52.37_PM_lldifc.mp4">
+        </video>
+        <div class="vid-overlay">
+          <div class="vid-info">
+            <!-- <h4>Nike — Just Move Campaign</h4>
+            <p>30s Brand Ad · Instagram & YouTube</p> -->
+          </div>
+        </div>
+      </div>
+
+      <!-- TOP RIGHT VIDEO — Replace src -->
+      <div class="video-card" style="min-height:234px;">
+        <span class="vid-tag brand">Brand</span>
+        <video autoplay muted loop playsinline
+          src="https://res.cloudinary.com/de60a7nqw/video/upload/v1773428469/WhatsApp_Video_2026-03-13_at_11.53.03_PM_b3ioml.mp4">
+        </video>
+        <div class="vid-overlay">
+          <div class="vid-info">
+            <!-- <h4>Oat Milk Co. — Rebrand</h4>
+            <p>15s Promo · TikTok</p> -->
+          </div>
+        </div>
+      </div>
+
+      <!-- TOP FAR RIGHT VIDEO — Replace src -->
+      <div class="video-card" style="min-height:234px;">
+        <span class="vid-tag">▶ Live Ad</span>
+        <video autoplay muted loop playsinline
+          src="https://res.cloudinary.com/de60a7nqw/video/upload/v1773428486/WhatsApp_Video_2026-03-13_at_11.53.03_PM_1_eivzoa.mp4">
+        </video>
+        <div class="vid-overlay">
+          <div class="vid-info">
+            <!-- <h4>Aura Hotel — Launch</h4>
+            <p>6s Bumper · YouTube</p> -->
+          </div>
+        </div>
+      </div>
+
+      <!-- BOTTOM RIGHT VIDEO — Replace src -->
+      <div class="video-card" style="min-height:234px;">
+        <span class="vid-tag brand">Motion</span>
+        <video autoplay muted loop playsinline
+          src="https://res.cloudinary.com/de60a7nqw/video/upload/v1773428489/WhatsApp_Video_2026-03-13_at_11.52.58_PM_f6wg8b.mp4">
+        </video>
+        <div class="vid-overlay">
+          <div class="vid-info">
+            <!-- <h4>Neon Gym — Social Pack</h4>
+            <p>Reels Series · 8 pieces</p> -->
+          </div>
+        </div>
+      </div>
+
+      <!-- BOTTOM FAR RIGHT VIDEO — Replace src -->
+      <div class="video-card" style="min-height:234px;">
+        <span class="vid-tag brand">Brand</span>
+        <video autoplay muted loop playsinline
+          src="https://res.cloudinary.com/de60a7nqw/video/upload/v1773428466/WhatsApp_Video_2026-03-13_at_11.53.04_PM_tc8w9j.mp4">
+        </video>
+        <div class="vid-overlay">
+          <div class="vid-info">
+            <!-- <h4>Voss Water — Story Ad</h4>
+            <p>9:16 Format · Instagram</p> -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PORTFOLIO IMAGES -->
+  <section class="portfolio fade-in" id="work">
+    <div class="portfolio-header">
+      <div>
+        <p class="section-label">§ 002 — Static Work</p>
+        <h2 class="portfolio-title">Selected<br>Projects</h2>
+      </div>
+      <div class="filter-row">
+        <button class="filter-btn active">All</button>
+        <button class="filter-btn">Branding</button>
+        <button class="filter-btn">Print</button>
+        <button class="filter-btn">Digital</button>
+      </div>
+    </div>
+
+    <div class="img-grid">
+      <!-- Replace these image URLs with your own work -->
+      <div class="img-card c6">
+        <img src="https://res.cloudinary.com/de60a7nqw/image/upload/v1773423982/Rose_Crystal_Dramatic_Ad_bmk9iv.png" alt="Brand Identity Project"/>
+        <div class="img-overlay">
+          <!-- <p class="cat">Branding</p>
+          <h4>Bloom — Brand Identity</h4>
+          <p>Logo, Typography, Colour System</p> -->
+        </div>
+      </div>
+      <div class="img-card c3">
+        <img src="https://res.cloudinary.com/de60a7nqw/image/upload/v1773423980/Refined_Rose_Ad_Concept_t1fay9.png" alt="Packaging Design"/>
+        <div class="img-overlay">
+          <!-- <p class="cat">Packaging</p>
+          <h4>Matte Cosmetics</h4>
+          <p>Product Packaging · 2024</p> -->
+        </div>
+      </div>
+      <div class="img-card c3">
+        <img src="https://res.cloudinary.com/de60a7nqw/image/upload/v1773423983/Aqua_Noir_Clean_Ad_btefhv.png" alt="Poster Design"/>
+        <div class="img-overlay">
+          <!-- <p class="cat">Print</p>
+          <h4>Flux Festival</h4>
+          <p>Poster Series · 3 Pieces</p> -->
+        </div>
+      </div>
+      <div class="img-card c4">
+        <img src="https://res.cloudinary.com/de60a7nqw/image/upload/v1773423984/Velvet_Dark_Ad_Concept_ow25ht.png" alt="Digital Campaign"/>
+        <div class="img-overlay">
+          <!-- <p class="cat">Digital</p>
+          <h4>Arc Footwear Campaign</h4>
+          <p>Social + Display Ads</p> -->
+        </div>
+      </div>
+      <div class="img-card c4">
+        <img src="https://res.cloudinary.com/de60a7nqw/image/upload/v1773423976/LUXORA_25_OFF_Ad_nteasf.png" alt="Editorial"/>
+        <div class="img-overlay">
+          <!-- <p class="cat">Editorial</p>
+          <h4>FORM Magazine Issue 7</h4>
+          <p>Art Direction · Layout</p> -->
+        </div>
+      </div>
+      <div class="img-card c4">
+        <img src="https://res.cloudinary.com/de60a7nqw/image/upload/v1773424951/Velour_Beauty_Serum_Ad_efi7ra.png" alt="UI Design"/>
+        <div class="img-overlay">
+          <!-- <p class="cat">UI Design</p>
+          <h4>Solár App — Interface</h4>
+          <p>App Design · iOS</p> -->
+        </div>
+      </div>
+      <div class="img-card c5">
+        <img src="https://res.cloudinary.com/de60a7nqw/image/upload/v1773426860/BrewHaus_Ad_Update_bngpoe.png" alt="Typography"/>
+        <div class="img-overlay">
+          <!-- <p class="cat">Typography</p>
+          <h4>Nocturne Type Specimen</h4>
+          <p>Typeface · Display Design</p> -->
+        </div>
+      </div>
+      <div class="img-card c7">
+        <img src="https://res.cloudinary.com/de60a7nqw/image/upload/v1773427291/Delish_Sweet_Spot_Ad_wmwwpb.png" alt="Brand Guidelines"/>
+        <div class="img-overlay">
+          <!-- <p class="cat">Branding</p>
+          <h4>Crest Tech — Brand System</h4>
+          <p>Full Guidelines · 48pg</p> -->
+        </div>
+      </div>
+    </div>
+  </section>
+
+   <!-- ABOUT -->
+  <section class="about-strip fade-in" id="about">
+    <div class="about-left">
+      <p class="section-label">§ 003 — About</p>
+      <p class="big-text">Design powered<br>by <em>creativity</em><br>& modern<br>AI tools.</p>
+    </div>
+    <div class="about-right">
+      <p>I'm a remote graphic designer passionate about creating bold visuals, engaging ads, and eye-catching brand content — built with the best creative tools available today.</p>
+      <p>I combine my design eye with the power of AI to deliver fast, high-quality results. Whether it's a social media campaign, a video ad, or a full visual identity, I bring ideas to life efficiently and beautifully.</p>
+      <div class="stats-row" style="flex-wrap:wrap; gap:20px; margin-top:36px;">
+        <div style="background:var(--grey); padding:14px 20px; min-width:110px;">
+          <div style="font-family:'Bebas Neue',sans-serif; font-size:1rem; letter-spacing:0.1em; color:var(--white);">CANVA</div>
+          <div class="stat-label">Design & Layout</div>
+        </div>
+        <div style="background:var(--grey); padding:14px 20px; min-width:110px;">
+          <div style="font-family:'Bebas Neue',sans-serif; font-size:1rem; letter-spacing:0.1em; color:var(--white);">GROK AI</div>
+          <div class="stat-label">AI Generation</div>
+        </div>
+        <div style="background:var(--grey); padding:14px 20px; min-width:110px;">
+          <div style="font-family:'Bebas Neue',sans-serif; font-size:1rem; letter-spacing:0.1em; color:var(--white);">MIXBOARD</div>
+          <div class="stat-label">Motion & Video</div>
+        </div>
+        <div style="background:var(--grey); padding:14px 20px; min-width:110px;">
+          <div style="font-family:'Bebas Neue',sans-serif; font-size:1rem; letter-spacing:0.1em; color:var(--red);">GEMINI</div>
+          <div class="stat-label">Google AI</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact fade-in" id="contact">
+    <p class="section-label" style="margin-bottom:20px;">§ 004 — Contact</p>
+    <h2 class="contact-title">Let's Work<br><span>Together</span></h2>
+    <p>Open to freelance projects, full-time remote roles & agency partnerships.</p>
+    <a href="mailto:hello@alexnova.design" class="contact-email">mishalzubair23@gmail.com</a>
+    <div style="margin-top:40px; display:flex; gap:24px; justify-content:center;">
+      <a href="#" style="color:var(--mid); text-decoration:none; font-size:0.7rem; letter-spacing:0.12em; text-transform:uppercase; transition:color 0.2s" onmouseover="this.style.color='#f0ede6'" onmouseout="this.style.color='#666'"></a>
+      <a href="#" style="color:var(--mid); text-decoration:none; font-size:0.7rem; letter-spacing:0.12em; text-transform:uppercase; transition:color 0.2s" onmouseover="this.style.color='#f0ede6'" onmouseout="this.style.color='#666'"></a>
+      <a href="#" style="color:var(--mid); text-decoration:none; font-size:0.7rem; letter-spacing:0.12em; text-transform:uppercase; transition:color 0.2s" onmouseover="this.style.color='#f0ede6'" onmouseout="this.style.color='#666'"></a>
+      <a href="#" style="color:var(--mid); text-decoration:none; font-size:0.7rem; letter-spacing:0.12em; text-transform:uppercase; transition:color 0.2s" onmouseover="this.style.color='#f0ede6'" onmouseout="this.style.color='#666'"></a>
+    </div>
+  </section>
+
+  <footer>
+    <span>© 2026 Alex Nova Design</span>
+    <span>Remote · Worldwide</span>
+    <span>Designed & Built by Alex Nova</span>
+  </footer>
+
+  <script>
+    // Custom cursor
+    const cursor = document.getElementById('cursor');
+    const ring = document.getElementById('cursorRing');
+    let mouseX = 0, mouseY = 0, ringX = 0, ringY = 0;
+
+    document.addEventListener('mousemove', e => {
+      mouseX = e.clientX; mouseY = e.clientY;
+      cursor.style.left = mouseX + 'px';
+      cursor.style.top = mouseY + 'px';
+    });
+
+    function animRing() {
+      ringX += (mouseX - ringX) * 0.12;
+      ringY += (mouseY - ringY) * 0.12;
+      ring.style.left = ringX + 'px';
+      ring.style.top = ringY + 'px';
+      requestAnimationFrame(animRing);
+    }
+    animRing();
+
+    document.querySelectorAll('a, button, .video-card, .img-card').forEach(el => {
+      el.addEventListener('mouseenter', () => { cursor.classList.add('hover'); ring.classList.add('hover'); });
+      el.addEventListener('mouseleave', () => { cursor.classList.remove('hover'); ring.classList.remove('hover'); });
+    });
+
+    // Scroll fade-in
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+    // Filter buttons
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', function() {
+        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+        this.classList.add('active');
+      });
+    });
+  </script>
+</body>
+</html>
